@@ -1,0 +1,33 @@
+# Human-like upper molar baseline found by random search around mouse_2014 (seed 281).
+# ToothMaker GUI format. Cusps: paracone->protocone->metacone->hypocone; areas 106/109/61/53.
+model==Tribosphenic tooth
+viewthresh==0.040000
+viewmode==4
+iter==14000
+
+Egr==0.0151885
+Mgr==16000.0000000
+Rep==1.5000000
+Swi==1.5100000
+Adh==0.0050000
+Act==1.2131743
+Inh==689.3878877
+Sec==0.1595029
+Da==0.1916622
+Di==0.2532020
+Ds==1.0000000
+Int==0.1452478
+Set==0.9698784
+Boy==0.1700000
+Dff==0.0002000
+Bgr==0.2000000
+Abi==2.6196590
+Pbi==5.4692976
+Lbi==0.8165600
+Bbi==1.1855838
+Rad==3.0000000
+Deg==0.0664682
+Dgr==10500.0000000
+Ntr==0.0001300
+Bwi==3.4000000
+Ina==0.0000000

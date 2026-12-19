@@ -57,3 +57,16 @@ if __name__ == "__main__":
     print(f"cells={n} knots={len(ks)}")
     for k in ks:
         print(f"  x={k['x']:+.2f} y={k['y']:+.2f} z={k['z']:+.2f} cells={k['cells']}")
+
+
+def territories(path):
+    """Cusp size proxy: number of cells whose nearest knot (in the occlusal x–y plane) is that knot."""
+    n, nb, knot, pos = parse(path)
+    _, ks = clusters(path)
+    sizes = [0] * len(ks)
+    for i in range(n):
+        j = min(range(len(ks)), key=lambda a: (pos[i][0] - ks[a]["x"]) ** 2 + (pos[i][1] - ks[a]["y"]) ** 2)
+        sizes[j] += 1
+    for k, s in zip(ks, sizes):
+        k["area"] = s
+    return n, ks

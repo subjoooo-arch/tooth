@@ -9,7 +9,7 @@
 import json, os, re, subprocess, sys, tempfile
 from concurrent.futures import ProcessPoolExecutor
 sys.path.insert(0, os.path.dirname(__file__))
-from dad_knots import clusters
+from dad_knots import clusters, territories
 
 BIN = os.environ.get("HUMPPA", "humppa_cpp_64bit")  # build: jernvall-lab/ToothMaker, models/tribosphenic, make cpp
 BASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "mouse_2014.txt")
@@ -43,7 +43,7 @@ def run(params, iters):
     dad = f"{d}/{iters}_o_.dad"
     if r.returncode != 0 or not os.path.exists(dad):
         return None
-    n, ks = clusters(dad)
+    n, ks = territories(dad)
     return {"cells": n, "knots": ks}
 
 

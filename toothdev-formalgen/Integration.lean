@@ -1,12 +1,12 @@
 /-
-  Integration — 패터닝 캐스케이드(개시 순서) × power cascade(개시 후 거듭제곱 성장) × ToothMaker(Lbi)
+  Integration — 패터닝 캐스케이드(개시 순서) × power cascade(개시 후 거듭제곱 성장) (ToothMaker 검증 반영)
 
   가정
     * 개시 순서 (패터닝 캐스케이드): paracone t=0 → protocone t=1 → metacone t=2 → hypocone t=3
-      (사람 상악 대구치에서 흔히 보고되는 순서. 개체 변이 있음)
+      (사람 상악 대구치에서 보고된 발생·석회화 순서)
     * 성장 종료 시점 T = 4. 교두는 t < T 일 때만 형성된다.
     * 최종 교두 크기 = g · (T − t)^β, β = 2 (power cascade의 거듭제곱 성장, 예시 지수)
-    * 협측 교두 성장률 g_B, 설측 교두 성장률 g_L. ToothMaker의 설측 편향 Lbi ↑ → g_L ↑ [assumed]
+    * 협측 교두 성장률 g_B, 설측 교두 성장률 g_L (생물학적 실체는 미정, 아래 검증 메모 참고)
   관찰 (사람 상악 제1대구치): protocone > paracone > metacone > hypocone
 -/
 import ToothMakerAbs
@@ -56,28 +56,20 @@ theorem hypocone_implies_others (Tend : Nat) (h : forms 3 Tend) :
     forms 0 Tend ∧ forms 1 Tend ∧ forms 2 Tend := by
   unfold forms at *; omega
 
--- ── ToothMaker 설측 편향과의 연결 (체인) ──
-structure LbiP     where val : Int deriving Repr, Inhabited
-structure LingGrow where val : Int deriving Repr, Inhabited
-structure ProtoSize where val : Int deriving Repr, Inhabited
-instance : LE LbiP      := ⟨fun a b => a.val ≤ b.val⟩
-instance : LE LingGrow  := ⟨fun a b => a.val ≤ b.val⟩
-instance : LE ProtoSize := ⟨fun a b => a.val ≤ b.val⟩
+-- ── 개시 순서를 바꾸면? ──
+/-- protocone이 먼저 개시하는 순서(protocone t=0 → paracone t=1 → metacone t=2 → hypocone t=3)라면
+    설측 편향 없이도(g_L = g_B) 관찰 순서가 나온다.
+    사람 상악 대구치는 paracone이 먼저이므로(문헌) 이 경로는 사람에게 해당하지 않는다. -/
+def humanOrderProtoFirst (gB gL : Nat) : Prop :=
+  grow gB 1 < grow gL 0 ∧ grow gB 2 < grow gB 1 ∧ grow gL 3 < grow gB 2
+theorem proto_first_no_bias_needed (g : Nat) (hg : 0 < g) : humanOrderProtoFirst g g := by
+  unfold humanOrderProtoFirst grow T; simp only [Nat.reduceSub, Nat.reducePow]; omega
 
-opaque gOfLbi : LbiP → LingGrow
-axiom gOfLbi_ax : Behaves .pos (fun _ => True) gOfLbi
-def lingGrowOfLbi : Mech LbiP LingGrow :=
-  { name := "Lbi→LingGrow", source := "lingual activator bias expands lingual side (Renvoisé 2017; assumed)",
-    cond := fun _ => True, f := gOfLbi, sign := .pos, behaves := gOfLbi_ax }
-
-def protoOfLingGrow : Mech LingGrow ProtoSize where
-  name := "LingGrow→Protocone"; source := "protocone = 9·g_L (proved)"
-  cond := fun _ => True
-  f := fun g => ⟨9 * g.val⟩
-  sign := .pos
-  behaves := by intro x y _ _ h; have h' : x.val ≤ y.val := h; show 9 * x.val ≤ 9 * y.val; omega
-
-def lbiChain := lingGrowOfLbi ≫ protoOfLingGrow
-theorem lbi_enlarges_protocone : lbiChain.sign = .pos := rfl
+/- ToothMaker 검증 메모 (validation/VALIDATION.md):
+   * 처음에는 ToothMaker의 설측 편향 Lbi가 g_L을 키운다고 가정했으나(Lbi → g_L, +),
+     4교두 후보 68개에서 Lbi/Bbi와 설측/협측 면적비의 상관은 음(τ = −0.23)이었다.
+     근거가 없어 이 연결을 라이브러리에서 뺐다. g_L의 생물학적 실체는 열린 문제로 남는다.
+   * paracone이 먼저 개시하는 후보 11개에서 protocone/paracone 면적비와 가장 강하게 연관된
+     파라미터는 Egr(τ = +0.38)와 Da(+0.35)였다 (표본이 작아 약한 근거). -/
 
 end FG
