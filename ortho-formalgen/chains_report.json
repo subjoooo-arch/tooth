@@ -1,0 +1,514 @@
+{
+  "summary": {
+    "mechanisms_base": 14,
+    "mechanisms_with_extension": 15,
+    "chains_base": 32,
+    "chains_with_extension": 35,
+    "competing_pathway_pairs": 3
+  },
+  "chains": [
+    {
+      "id": 0,
+      "from": "Force",
+      "to": "Perfusion",
+      "sign": "-",
+      "length": 2,
+      "mechanisms": [
+        "stressOfForce",
+        "perfusionOfStress"
+      ],
+      "uses_extension": false
+    },
+    {
+      "id": 1,
+      "from": "Force",
+      "to": "Hyalin",
+      "sign": "+",
+      "length": 3,
+      "mechanisms": [
+        "stressOfForce",
+        "perfusionOfStress",
+        "hyalinOfPerfusion"
+      ],
+      "uses_extension": false
+    },
+    {
+      "id": 2,
+      "from": "Force",
+      "to": "Velocity",
+      "sign": "-",
+      "length": 4,
+      "mechanisms": [
+        "stressOfForce",
+        "perfusionOfStress",
+        "hyalinOfPerfusion",
+        "velocityOfHyalin"
+      ],
+      "uses_extension": false
+    },
+    {
+      "id": 3,
+      "from": "Force",
+      "to": "RootResorp",
+      "sign": "+",
+      "length": 4,
+      "mechanisms": [
+        "stressOfForce",
+        "perfusionOfStress",
+        "hyalinOfPerfusion",
+        "rootResOfHyalin"
+      ],
+      "uses_extension": false
+    },
+    {
+      "id": 4,
+      "from": "Force",
+      "to": "RANKLRatio",
+      "sign": "+",
+      "length": 2,
+      "mechanisms": [
+        "stressOfForce",
+        "ranklOfStress"
+      ],
+      "uses_extension": false
+    },
+    {
+      "id": 5,
+      "from": "Force",
+      "to": "Osteoclast",
+      "sign": "+",
+      "length": 3,
+      "mechanisms": [
+        "stressOfForce",
+        "ranklOfStress",
+        "osteoclastOfRankl"
+      ],
+      "uses_extension": false
+    },
+    {
+      "id": 6,
+      "from": "Force",
+      "to": "Resorption",
+      "sign": "+",
+      "length": 4,
+      "mechanisms": [
+        "stressOfForce",
+        "ranklOfStress",
+        "osteoclastOfRankl",
+        "resorptionOfOsteoclast"
+      ],
+      "uses_extension": false
+    },
+    {
+      "id": 7,
+      "from": "Force",
+      "to": "Velocity",
+      "sign": "+",
+      "length": 5,
+      "mechanisms": [
+        "stressOfForce",
+        "ranklOfStress",
+        "osteoclastOfRankl",
+        "resorptionOfOsteoclast",
+        "velocityOfResorption"
+      ],
+      "uses_extension": false
+    },
+    {
+      "id": 8,
+      "from": "Force",
+      "to": "RootResorp",
+      "sign": "+",
+      "length": 2,
+      "mechanisms": [
+        "stressOfForce",
+        "rootResOfStress"
+      ],
+      "uses_extension": false
+    },
+    {
+      "id": 9,
+      "from": "PDLStress",
+      "to": "Hyalin",
+      "sign": "+",
+      "length": 2,
+      "mechanisms": [
+        "perfusionOfStress",
+        "hyalinOfPerfusion"
+      ],
+      "uses_extension": false
+    },
+    {
+      "id": 10,
+      "from": "PDLStress",
+      "to": "Velocity",
+      "sign": "-",
+      "length": 3,
+      "mechanisms": [
+        "perfusionOfStress",
+        "hyalinOfPerfusion",
+        "velocityOfHyalin"
+      ],
+      "uses_extension": false
+    },
+    {
+      "id": 11,
+      "from": "PDLStress",
+      "to": "RootResorp",
+      "sign": "+",
+      "length": 3,
+      "mechanisms": [
+        "perfusionOfStress",
+        "hyalinOfPerfusion",
+        "rootResOfHyalin"
+      ],
+      "uses_extension": false
+    },
+    {
+      "id": 12,
+      "from": "Perfusion",
+      "to": "Velocity",
+      "sign": "+",
+      "length": 2,
+      "mechanisms": [
+        "hyalinOfPerfusion",
+        "velocityOfHyalin"
+      ],
+      "uses_extension": false
+    },
+    {
+      "id": 13,
+      "from": "Perfusion",
+      "to": "RootResorp",
+      "sign": "-",
+      "length": 2,
+      "mechanisms": [
+        "hyalinOfPerfusion",
+        "rootResOfHyalin"
+      ],
+      "uses_extension": false
+    },
+    {
+      "id": 14,
+      "from": "Force",
+      "to": "Osteoblast",
+      "sign": "+",
+      "length": 2,
+      "mechanisms": [
+        "tensionOfForce",
+        "osteoblastOfTension"
+      ],
+      "uses_extension": false
+    },
+    {
+      "id": 15,
+      "from": "Force",
+      "to": "Deposition",
+      "sign": "+",
+      "length": 3,
+      "mechanisms": [
+        "tensionOfForce",
+        "osteoblastOfTension",
+        "depositionOfOsteoblast"
+      ],
+      "uses_extension": false
+    },
+    {
+      "id": 16,
+      "from": "PDLStress",
+      "to": "Osteoclast",
+      "sign": "+",
+      "length": 2,
+      "mechanisms": [
+        "ranklOfStress",
+        "osteoclastOfRankl"
+      ],
+      "uses_extension": false
+    },
+    {
+      "id": 17,
+      "from": "PDLStress",
+      "to": "Resorption",
+      "sign": "+",
+      "length": 3,
+      "mechanisms": [
+        "ranklOfStress",
+        "osteoclastOfRankl",
+        "resorptionOfOsteoclast"
+      ],
+      "uses_extension": false
+    },
+    {
+      "id": 18,
+      "from": "PDLStress",
+      "to": "Velocity",
+      "sign": "+",
+      "length": 4,
+      "mechanisms": [
+        "ranklOfStress",
+        "osteoclastOfRankl",
+        "resorptionOfOsteoclast",
+        "velocityOfResorption"
+      ],
+      "uses_extension": false
+    },
+    {
+      "id": 19,
+      "from": "RANKLRatio",
+      "to": "Resorption",
+      "sign": "+",
+      "length": 2,
+      "mechanisms": [
+        "osteoclastOfRankl",
+        "resorptionOfOsteoclast"
+      ],
+      "uses_extension": false
+    },
+    {
+      "id": 20,
+      "from": "RANKLRatio",
+      "to": "Velocity",
+      "sign": "+",
+      "length": 3,
+      "mechanisms": [
+        "osteoclastOfRankl",
+        "resorptionOfOsteoclast",
+        "velocityOfResorption"
+      ],
+      "uses_extension": false
+    },
+    {
+      "id": 21,
+      "from": "Osteoclast",
+      "to": "Velocity",
+      "sign": "+",
+      "length": 2,
+      "mechanisms": [
+        "resorptionOfOsteoclast",
+        "velocityOfResorption"
+      ],
+      "uses_extension": false
+    },
+    {
+      "id": 22,
+      "from": "Tension",
+      "to": "Deposition",
+      "sign": "+",
+      "length": 2,
+      "mechanisms": [
+        "osteoblastOfTension",
+        "depositionOfOsteoblast"
+      ],
+      "uses_extension": false
+    },
+    {
+      "id": 23,
+      "from": "MFRatio",
+      "to": "Perfusion",
+      "sign": "+",
+      "length": 2,
+      "mechanisms": [
+        "peakStressOfMF",
+        "perfusionOfStress"
+      ],
+      "uses_extension": false
+    },
+    {
+      "id": 24,
+      "from": "MFRatio",
+      "to": "Hyalin",
+      "sign": "-",
+      "length": 3,
+      "mechanisms": [
+        "peakStressOfMF",
+        "perfusionOfStress",
+        "hyalinOfPerfusion"
+      ],
+      "uses_extension": false
+    },
+    {
+      "id": 25,
+      "from": "MFRatio",
+      "to": "Velocity",
+      "sign": "+",
+      "length": 4,
+      "mechanisms": [
+        "peakStressOfMF",
+        "perfusionOfStress",
+        "hyalinOfPerfusion",
+        "velocityOfHyalin"
+      ],
+      "uses_extension": false
+    },
+    {
+      "id": 26,
+      "from": "MFRatio",
+      "to": "RootResorp",
+      "sign": "-",
+      "length": 4,
+      "mechanisms": [
+        "peakStressOfMF",
+        "perfusionOfStress",
+        "hyalinOfPerfusion",
+        "rootResOfHyalin"
+      ],
+      "uses_extension": false
+    },
+    {
+      "id": 27,
+      "from": "MFRatio",
+      "to": "RANKLRatio",
+      "sign": "-",
+      "length": 2,
+      "mechanisms": [
+        "peakStressOfMF",
+        "ranklOfStress"
+      ],
+      "uses_extension": false
+    },
+    {
+      "id": 28,
+      "from": "MFRatio",
+      "to": "Osteoclast",
+      "sign": "-",
+      "length": 3,
+      "mechanisms": [
+        "peakStressOfMF",
+        "ranklOfStress",
+        "osteoclastOfRankl"
+      ],
+      "uses_extension": false
+    },
+    {
+      "id": 29,
+      "from": "MFRatio",
+      "to": "Resorption",
+      "sign": "-",
+      "length": 4,
+      "mechanisms": [
+        "peakStressOfMF",
+        "ranklOfStress",
+        "osteoclastOfRankl",
+        "resorptionOfOsteoclast"
+      ],
+      "uses_extension": false
+    },
+    {
+      "id": 30,
+      "from": "MFRatio",
+      "to": "Velocity",
+      "sign": "-",
+      "length": 5,
+      "mechanisms": [
+        "peakStressOfMF",
+        "ranklOfStress",
+        "osteoclastOfRankl",
+        "resorptionOfOsteoclast",
+        "velocityOfResorption"
+      ],
+      "uses_extension": false
+    },
+    {
+      "id": 31,
+      "from": "MFRatio",
+      "to": "RootResorp",
+      "sign": "-",
+      "length": 2,
+      "mechanisms": [
+        "peakStressOfMF",
+        "rootResOfStress"
+      ],
+      "uses_extension": false
+    },
+    {
+      "id": 32,
+      "from": "Perforation",
+      "to": "Osteoclast",
+      "sign": "+",
+      "length": 2,
+      "mechanisms": [
+        "ranklOfPerforation",
+        "osteoclastOfRankl"
+      ],
+      "uses_extension": true
+    },
+    {
+      "id": 33,
+      "from": "Perforation",
+      "to": "Resorption",
+      "sign": "+",
+      "length": 3,
+      "mechanisms": [
+        "ranklOfPerforation",
+        "osteoclastOfRankl",
+        "resorptionOfOsteoclast"
+      ],
+      "uses_extension": true
+    },
+    {
+      "id": 34,
+      "from": "Perforation",
+      "to": "Velocity",
+      "sign": "+",
+      "length": 4,
+      "mechanisms": [
+        "ranklOfPerforation",
+        "osteoclastOfRankl",
+        "resorptionOfOsteoclast",
+        "velocityOfResorption"
+      ],
+      "uses_extension": true
+    }
+  ],
+  "conflicts": [
+    {
+      "from": "Force",
+      "to": "Velocity",
+      "increasing": [
+        "stressOfForce",
+        "ranklOfStress",
+        "osteoclastOfRankl",
+        "resorptionOfOsteoclast",
+        "velocityOfResorption"
+      ],
+      "decreasing": [
+        "stressOfForce",
+        "perfusionOfStress",
+        "hyalinOfPerfusion",
+        "velocityOfHyalin"
+      ]
+    },
+    {
+      "from": "MFRatio",
+      "to": "Velocity",
+      "increasing": [
+        "peakStressOfMF",
+        "perfusionOfStress",
+        "hyalinOfPerfusion",
+        "velocityOfHyalin"
+      ],
+      "decreasing": [
+        "peakStressOfMF",
+        "ranklOfStress",
+        "osteoclastOfRankl",
+        "resorptionOfOsteoclast",
+        "velocityOfResorption"
+      ]
+    },
+    {
+      "from": "PDLStress",
+      "to": "Velocity",
+      "increasing": [
+        "ranklOfStress",
+        "osteoclastOfRankl",
+        "resorptionOfOsteoclast",
+        "velocityOfResorption"
+      ],
+      "decreasing": [
+        "perfusionOfStress",
+        "hyalinOfPerfusion",
+        "velocityOfHyalin"
+      ]
+    }
+  ]
+}
