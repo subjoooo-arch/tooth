@@ -2,6 +2,12 @@
 
 치아 형태발생 이론을 Lean 4로 형식화하고 조합하는 프로토타입입니다. `ortho-formalgen`과 같은 프레임워크(`MechCore.lean`)를 씁니다.
 
+| 파일 | 엮은 이론 |
+|---|---|
+| `ToothDev.lean`, `Theorems.lean` | 억제 캐스케이드 × Brook 결손 문턱 × 유전자 |
+| `ToothMakerAbs.lean` | ToothMaker(억제 범위 안에 새 결절 없음)의 상악 대구치 추상 모델 × 억제 캐스케이드 |
+| `Integration.lean` | 패터닝 캐스케이드(개시 순서) × power cascade(거듭제곱 성장) × ToothMaker 설측 편향 |
+
 ## 엮은 이론
 
 - **억제 캐스케이드** (Kavanagh, Evans & Jernvall 2007): 대구치 크기는 활성–억제 균형 d로 정해지고 `M3/M1 = 2·(M2/M1) − 1`을 따릅니다. M1 = 100으로 정규화하면 `M2 = 100 + d`, `M3 = 100 + 2d`입니다.
@@ -27,6 +33,44 @@
 | `wnt_loss_raises_m3_deficit` | WNT10A 기능이 낮을수록 M3 결손 지표가 커짐 |
 | `wnt_variant_m3_first` | 어떤 WNT10A 변이든 M2를 결손시키면 M3도 결손시킴 |
 
+## ToothMaker 추상 모델 (`ToothMakerAbs.lean`)
+
+ToothMaker에서 법랑결절은 활성인자가 문턱을 넘는 곳에 생기고, 기존 결절의 억제 범위 r 안에는 새 결절이 생기지 않습니다. 이를 교두 열 단위로 단순화했습니다.
+
+- 한 열의 교두 수 = [r ≤ 길이] + [2r ≤ 길이] (열당 최대 2개)
+- 협측 열(paracone, metacone) 길이 L, 설측 열(protocone, hypocone) 길이 L − 10
+- 파라미터 효과 (문헌 가정): Act ↑ → r ↓, Inh ↑ → r ↑, Di ↑ → r ↑, Egr ↑ → L ↑
+- 기준값 L = 60, r = 25에서 4교두 (상악 제1대구치)
+
+| 정리 | 내용 |
+|---|---|
+| `act_more_cusps`, `inh_fewer_cusps`, `di_fewer_cusps`, `egr_more_cusps`, `wnt_more_cusps` | 파라미터·유전자 → 교두 수의 방향 (합성으로 인증) |
+| `lingual_reduces_first` | 협측 열이 줄었다면 설측 열은 이미 줄어 있음 |
+| `hypocone_loss_by_size` | 50 ≤ L < 60이면 정확히 3교두 (hypocone 소실) |
+| `hypocone_loss_by_inhibition` | 25 < r ≤ 30이면 정확히 3교두 |
+| `ic_M2_hypocone` | 억제 캐스케이드 균형 −10 ≤ d < 0인 M2는 3교두 |
+| `first_loss_is_lingual` | 3교두가 되는 모든 경우에 남는 것은 협측 2 + 설측 1 |
+
+크기를 줄이는 경로(억제 캐스케이드, Egr)와 억제를 키우는 경로(Inh, Di) 모두 hypocone을 가장 먼저 없앱니다.
+
+## 이론 통합 (`Integration.lean`)
+
+- 패터닝 캐스케이드의 개시 순서: paracone → protocone → metacone → hypocone
+- power cascade: 개시 후 최종 크기 = g · (T − t)^β (β = 2, T = 4 예시값)
+- 협측 성장률 g_B, 설측 성장률 g_L, ToothMaker 설측 편향 Lbi ↑ → g_L ↑ (가정)
+- 사람 상악 제1대구치에서 관찰되는 크기 순서: protocone > paracone > metacone > hypocone
+
+| 정리 | 내용 |
+|---|---|
+| `no_bias_fails` | 설측 편향이 없으면(g_L = g_B) 개시 순서와 power cascade만으로는 관찰 순서가 나오지 않음 |
+| `human_order_iff` | 관찰 순서가 나올 필요충분조건: 16·g_B < 9·g_L 이고 g_L < 4·g_B |
+| `human_order_witness` | 조건을 만족하는 값이 존재함 (g_B = 9, g_L = 20) |
+| `too_much_bias` | 설측 편향이 4배 이상이면 hypocone이 metacone보다 커짐 |
+| `shorter_growth_drops_hypocone` | 성장 기간이 줄면 가장 늦게 개시하는 hypocone이 먼저 사라짐 |
+| `lbi_enlarges_protocone` | Lbi ↑ → protocone ↑ (합성으로 인증) |
+
+세 이론을 엮으면 "사람 상악 대구치의 교두 크기 순서를 내려면 설측 성장이 협측보다 1.78배 초과 4배 미만이어야 한다"는 정량 예측이 나옵니다. 이 범위는 β와 T 값에 따라 달라집니다(일반식: (T/(T−1))^β < g_L/g_B < ((T−2)/(T−3))^β). 실제 ToothMaker의 Lbi/Bbi 값으로 검증할 수 있는 형태입니다.
+
 ## 임상·진화적 해석
 
 - 사람에서 제3대구치 결손이 가장 흔하고, 제2대구치만 단독으로 결손되는 경우가 드물다는 관찰과 같은 방향입니다. 억제 캐스케이드와 문턱 모델을 합성하면 결손 순서(M3 → M2)가 정리로 나옵니다.
@@ -41,6 +85,7 @@
 
 ## 한계와 다음 단계
 
-- 크기–교두 관계(크기/25)는 매우 단순한 근사입니다. 다음 단계는 ToothMaker의 반응-확산 파라미터(Act, Inh, Egr 등)를 메커니즘으로 넣어 교두 수를 파라미터의 함수로 다루는 것입니다.
+- 크기–교두 관계와 ToothMaker 추상 모델은 매우 단순한 근사입니다. ToothMaker의 실제 파라미터–교두 관계는 구간마다 울퉁불퉁하므로, 여기서 가정한 단조성은 생존 가능한 파라미터 범위 안의 국소적 주장입니다.
+- 다음 단계: 공개된 ToothMaker(jernvall-lab/ToothMaker)로 파라미터 스윕을 돌려 가정한 방향(Act, Inh, Di, Egr, Lbi)과 hypocone 소실 순서를 실제 시뮬레이션으로 확인하는 것. FormalGen에서 Lean 검사 뒤 유한요소 시험을 하는 단계에 해당합니다.
 - 균형 d 하나가 세 대구치를 모두 정하는 모델입니다. 실제로는 치배마다 국소 요인이 더해집니다.
 - 전치부와 소구치(치아 유형별 캐스케이드), 상악 대구치 교두 변이 데이터와의 비교는 아직 들어 있지 않습니다.
