@@ -3,6 +3,7 @@
 Each entry: (lean_name, input, output, sign, origin, cond_lean, source)
   origin "core": already defined in OrthoMech.lean (hand-written / proved)
   origin "ext" : emitted into OrthoExt.lean as an assumed mechanism (axiom)
+  origin "proved": emitted with a concrete function (PROVED_EXPR) and a Lean proof
   origin "int" : intervention mechanism (also emitted, flagged for reporting)
 cond_lean is a Lean predicate on the input's `.val`, or None for "always".
 Signs are qualitative literature claims, not quantitative fits.
@@ -41,10 +42,10 @@ MECHS = [
      "IL-1β hyperalgesia"),
 
     # ── hypoxia / angiogenesis ──
-    ("hypoxiaOfPerfusion", "Perfusion", "Hypoxia",    "-", "ext", None,
-     "reduced blood flow → local hypoxia"),
-    ("hifOfHypoxia",       "Hypoxia",   "HIF1a",      "+", "ext", None,
-     "hypoxia stabilises HIF-1α in PDL cells"),
+    ("hypoxiaOfPerfusion", "Perfusion", "Hypoxia",    "-", "proved", None,
+     "oxygen deficit = 30 − perfusion"),
+    ("hifOfHypoxia",       "Hypoxia",   "HIF1a",      "+", "ext", "v ≤ 20",
+     "moderate hypoxia stabilises HIF-1α; severe hypoxia → necrosis, not signalling"),
     ("vegfOfHif",          "HIF1a",     "VEGF",       "+", "ext", None,
      "HIF-1α → VEGF"),
     ("osteoclastOfVegf",   "VEGF",      "Osteoclast", "+", "ext", None,
@@ -72,6 +73,9 @@ MECHS = [
     ("osteoclastOfPbm",  "Photobiomod", "Osteoclast", "+", "int", None,
      "LLLT ↑ RANKL/osteoclasts (evidence mixed; assumed)"),
 ]
+
+# Concrete functions for origin "proved" entries (v = input value)
+PROVED_EXPR = {"hypoxiaOfPerfusion": "30 - v"}
 
 # Clinical outcomes and whether more is better
 OUTCOMES = {"Velocity": "good", "Deposition": "good", "RootResorp": "bad", "Pain": "bad"}

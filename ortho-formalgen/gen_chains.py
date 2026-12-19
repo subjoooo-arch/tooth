@@ -7,7 +7,7 @@
 """
 import itertools, json
 from collections import defaultdict
-from mechanisms import MECHS, OUTCOMES, INPUTS
+from mechanisms import MECHS, OUTCOMES, INPUTS, PROVED_EXPR
 
 CORE_TYPES = {"Force", "MFRatio", "PDLStress", "Perfusion", "Hyalin", "RANKLRatio",
               "Osteoclast", "Resorption", "Velocity", "Tension", "Osteoblast",
@@ -32,6 +32,21 @@ def emit_ext():
             continue
         sg = ".pos" if s == "+" else ".neg"
         c = f"fun x : {a} => {cond.replace('v', 'x.val')}" if cond else f"fun _ : {a} => True"
+        if origin == "proved":
+            e = PROVED_EXPR[name]
+            ex, ey = e.replace("v", "x.val"), e.replace("v", "y.val")
+            lhs, rhs = (ex, ey) if s == "+" else (ey, ex)
+            L += [f"def {name} : Mech {a} {b} where",
+                  f"  name := \"{a}→{b}\"; source := \"{src} (proved)\"",
+                  f"  cond := {c}",
+                  f"  f := fun x => ⟨{ex}⟩",
+                  f"  sign := {sg}",
+                  f"  behaves := by",
+                  f"    intro x y _ _ h",
+                  f"    have h' : x.val ≤ y.val := h",
+                  f"    show {lhs} ≤ {rhs}",
+                  f"    omega", ""]
+            continue
         L += [f"opaque {name}_f : {a} → {b}",
               f"axiom {name}_ax : Behaves {sg} ({c}) {name}_f",
               f"def {name} : Mech {a} {b} :=",

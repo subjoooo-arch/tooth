@@ -61,17 +61,22 @@ def painOfIl1 : Mech IL1 Pain :=
   { name := "IL1→Pain", source := "IL-1β hyperalgesia (assumed)",
     cond := fun _ : IL1 => True, f := painOfIl1_f, sign := .pos, behaves := painOfIl1_ax }
 
-opaque hypoxiaOfPerfusion_f : Perfusion → Hypoxia
-axiom hypoxiaOfPerfusion_ax : Behaves .neg (fun _ : Perfusion => True) hypoxiaOfPerfusion_f
-def hypoxiaOfPerfusion : Mech Perfusion Hypoxia :=
-  { name := "Perfusion→Hypoxia", source := "reduced blood flow → local hypoxia (assumed)",
-    cond := fun _ : Perfusion => True, f := hypoxiaOfPerfusion_f, sign := .neg, behaves := hypoxiaOfPerfusion_ax }
+def hypoxiaOfPerfusion : Mech Perfusion Hypoxia where
+  name := "Perfusion→Hypoxia"; source := "oxygen deficit = 30 − perfusion (proved)"
+  cond := fun _ : Perfusion => True
+  f := fun x => ⟨30 - x.val⟩
+  sign := .neg
+  behaves := by
+    intro x y _ _ h
+    have h' : x.val ≤ y.val := h
+    show 30 - y.val ≤ 30 - x.val
+    omega
 
 opaque hifOfHypoxia_f : Hypoxia → HIF1a
-axiom hifOfHypoxia_ax : Behaves .pos (fun _ : Hypoxia => True) hifOfHypoxia_f
+axiom hifOfHypoxia_ax : Behaves .pos (fun x : Hypoxia => x.val ≤ 20) hifOfHypoxia_f
 def hifOfHypoxia : Mech Hypoxia HIF1a :=
-  { name := "Hypoxia→HIF1a", source := "hypoxia stabilises HIF-1α in PDL cells (assumed)",
-    cond := fun _ : Hypoxia => True, f := hifOfHypoxia_f, sign := .pos, behaves := hifOfHypoxia_ax }
+  { name := "Hypoxia→HIF1a", source := "moderate hypoxia stabilises HIF-1α; severe hypoxia → necrosis, not signalling (assumed)",
+    cond := fun x : Hypoxia => x.val ≤ 20, f := hifOfHypoxia_f, sign := .pos, behaves := hifOfHypoxia_ax }
 
 opaque vegfOfHif_f : HIF1a → VEGF
 axiom vegfOfHif_ax : Behaves .pos (fun _ : HIF1a => True) vegfOfHif_f
