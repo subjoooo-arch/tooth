@@ -7,6 +7,7 @@ python3 gen_chains.py
 LEAN_PATH=. lean -o OrthoExt.olean OrthoExt.lean
 LEAN_PATH=. lean Chains.lean
 LEAN_PATH=. lean Discovery.lean
+python3 gen_regimes.py
 LEAN_PATH=. lean -o Regimes.olean Regimes.lean
 echo "All chains and theorems verified."
 echo "── Assumptions used by each theorem ──"

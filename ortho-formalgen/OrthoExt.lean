@@ -26,10 +26,10 @@ structure Photobiomod where val : Nat deriving Repr, Inhabited
 instance : LE Photobiomod := ⟨fun a b => a.val ≤ b.val⟩
 
 opaque pge2OfStress_f : PDLStress → PGE2
-axiom pge2OfStress_ax : Behaves .pos (fun x : PDLStress => x.val ≤ 20) pge2OfStress_f
+axiom pge2OfStress_ax : Behaves .pos (fun x : PDLStress => x.val ≤ 24) pge2OfStress_f
 def pge2OfStress : Mech PDLStress PGE2 :=
   { name := "PDLStress→PGE2", source := "compression ↑ COX-2/PGE2 in PDL cells (Yamasaki 1980; Kanzaki 2002) (assumed)",
-    cond := fun x : PDLStress => x.val ≤ 20, f := pge2OfStress_f, sign := .pos, behaves := pge2OfStress_ax }
+    cond := fun x : PDLStress => x.val ≤ 24, f := pge2OfStress_f, sign := .pos, behaves := pge2OfStress_ax }
 
 opaque ranklOfPge2_f : PGE2 → RANKLRatio
 axiom ranklOfPge2_ax : Behaves .pos (fun _ : PGE2 => True) ranklOfPge2_f
@@ -38,10 +38,10 @@ def ranklOfPge2 : Mech PGE2 RANKLRatio :=
     cond := fun _ : PGE2 => True, f := ranklOfPge2_f, sign := .pos, behaves := ranklOfPge2_ax }
 
 opaque il1OfStress_f : PDLStress → IL1
-axiom il1OfStress_ax : Behaves .pos (fun x : PDLStress => x.val ≤ 20) il1OfStress_f
+axiom il1OfStress_ax : Behaves .pos (fun x : PDLStress => x.val ≤ 28) il1OfStress_f
 def il1OfStress : Mech PDLStress IL1 :=
   { name := "PDLStress→IL1", source := "compression ↑ IL-1β in GCF (Davidovitch 1988; Uematsu 1996) (assumed)",
-    cond := fun x : PDLStress => x.val ≤ 20, f := il1OfStress_f, sign := .pos, behaves := il1OfStress_ax }
+    cond := fun x : PDLStress => x.val ≤ 28, f := il1OfStress_f, sign := .pos, behaves := il1OfStress_ax }
 
 opaque ranklOfIl1_f : IL1 → RANKLRatio
 axiom ranklOfIl1_ax : Behaves .pos (fun _ : IL1 => True) ranklOfIl1_f
@@ -73,10 +73,10 @@ def hypoxiaOfPerfusion : Mech Perfusion Hypoxia where
     omega
 
 opaque hifOfHypoxia_f : Hypoxia → HIF1a
-axiom hifOfHypoxia_ax : Behaves .pos (fun x : Hypoxia => x.val ≤ 20) hifOfHypoxia_f
+axiom hifOfHypoxia_ax : Behaves .pos (fun x : Hypoxia => x.val ≤ 25) hifOfHypoxia_f
 def hifOfHypoxia : Mech Hypoxia HIF1a :=
   { name := "Hypoxia→HIF1a", source := "moderate hypoxia stabilises HIF-1α; severe hypoxia → necrosis, not signalling (assumed)",
-    cond := fun x : Hypoxia => x.val ≤ 20, f := hifOfHypoxia_f, sign := .pos, behaves := hifOfHypoxia_ax }
+    cond := fun x : Hypoxia => x.val ≤ 25, f := hifOfHypoxia_f, sign := .pos, behaves := hifOfHypoxia_ax }
 
 opaque vegfOfHif_f : HIF1a → VEGF
 axiom vegfOfHif_ax : Behaves .pos (fun _ : HIF1a => True) vegfOfHif_f

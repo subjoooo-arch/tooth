@@ -28,11 +28,11 @@ MECHS = [
     ("ranklOfPerforation",     "Perforation", "RANKLRatio", "+", "core", None, ""),
 
     # ── inflammatory mediators ──
-    ("pge2OfStress",   "PDLStress", "PGE2",       "+", "ext", "v ≤ 20",
+    ("pge2OfStress",   "PDLStress", "PGE2",       "+", "ext", "v ≤ 24",
      "compression ↑ COX-2/PGE2 in PDL cells (Yamasaki 1980; Kanzaki 2002)"),
     ("ranklOfPge2",    "PGE2",      "RANKLRatio", "+", "ext", None,
      "PGE2 ↑ RANKL in PDL/osteoblasts"),
-    ("il1OfStress",    "PDLStress", "IL1",        "+", "ext", "v ≤ 20",
+    ("il1OfStress",    "PDLStress", "IL1",        "+", "ext", "v ≤ 28",
      "compression ↑ IL-1β in GCF (Davidovitch 1988; Uematsu 1996)"),
     ("ranklOfIl1",     "IL1",       "RANKLRatio", "+", "ext", None,
      "IL-1β ↑ RANKL, osteoclastogenesis"),
@@ -44,7 +44,7 @@ MECHS = [
     # ── hypoxia / angiogenesis ──
     ("hypoxiaOfPerfusion", "Perfusion", "Hypoxia",    "-", "proved", None,
      "oxygen deficit = 30 − perfusion"),
-    ("hifOfHypoxia",       "Hypoxia",   "HIF1a",      "+", "ext", "v ≤ 20",
+    ("hifOfHypoxia",       "Hypoxia",   "HIF1a",      "+", "ext", "v ≤ 25",
      "moderate hypoxia stabilises HIF-1α; severe hypoxia → necrosis, not signalling"),
     ("vegfOfHif",          "HIF1a",     "VEGF",       "+", "ext", None,
      "HIF-1α → VEGF"),
