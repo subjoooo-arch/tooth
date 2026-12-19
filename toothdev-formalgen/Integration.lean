@@ -56,6 +56,33 @@ theorem hypocone_implies_others (Tend : Nat) (h : forms 3 Tend) :
     forms 0 Tend ∧ forms 1 Tend ∧ forms 2 Tend := by
   unfold forms at *; omega
 
+-- ── 일반화: 시간 가중치 w(t)가 무엇이든 ──
+/-- 크기 = 성장률 × 시간 가중치 w(t). w는 늦게 개시할수록 작다(w₁ < w₀)는 것만 가정.
+    β 값이나 개시 간격과 무관하게, 편향이 없으면(g_L = g_B) 늦게 생긴 protocone은
+    먼저 생긴 paracone보다 작다. -/
+theorem timing_only_fails (g w₀ w₁ : Nat) (hg : 0 < g) (hw : w₁ < w₀) : g * w₁ < g * w₀ :=
+  Nat.mul_lt_mul_of_pos_left hw hg
+
+/-- 일반 조건: protocone > paracone 이고 hypocone < metacone 이려면
+    g_B·w₀ < g_L·w₁ 이고 g_L·w₃ < g_B·w₂ 이어야 한다 (정의 그대로의 필요충분조건) -/
+def humanOrderW (gB gL w₀ w₁ w₂ w₃ : Nat) : Prop :=
+  gB * w₀ < gL * w₁ ∧ gB * w₂ < gB * w₀ ∧ gL * w₃ < gB * w₂
+
+/-- 보정 예시 (ToothMaker에서 추정): 유효 지수 β ≈ 0.18, 개시 paracone 2000 → protocone 3000 →
+    metacone 12000 → hypocone 13000, T = 14000. 가중치 w = 1000·(T − t + 500)^0.18 을 정수로 반올림하면
+    (5463, 5382, 4089, 3730). 이때 필요한 설측 우위는 1.015 < g_L/g_B < 1.097.
+    설측 5% 우위(g_B = 1000, g_L = 1050)면 사람 순서가 성립한다. -/
+theorem calibrated_example : humanOrderW 1000 1050 5463 5382 4089 3730 := by
+  unfold humanOrderW; decide
+
+/-- 같은 가중치에서 설측 우위가 1%뿐이면 protocone이 paracone을 넘지 못한다 -/
+theorem calibrated_too_small : ¬ humanOrderW 1000 1010 5463 5382 4089 3730 := by
+  unfold humanOrderW; decide
+
+/-- 설측 우위가 10%면 hypocone이 metacone보다 커진다 -/
+theorem calibrated_too_large : ¬ humanOrderW 1000 1100 5463 5382 4089 3730 := by
+  unfold humanOrderW; decide
+
 -- ── 개시 순서를 바꾸면? ──
 /-- protocone이 먼저 개시하는 순서(protocone t=0 → paracone t=1 → metacone t=2 → hypocone t=3)라면
     설측 편향 없이도(g_L = g_B) 관찰 순서가 나온다.

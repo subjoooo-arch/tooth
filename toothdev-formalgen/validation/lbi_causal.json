@@ -1,0 +1,618 @@
+[
+ {
+  "seed": 281,
+  "param": "Lbi",
+  "scale": 0.8,
+  "n": 4,
+  "ratio": 0.9615384615384616
+ },
+ {
+  "seed": 281,
+  "param": "Lbi",
+  "scale": 0.84,
+  "n": 4,
+  "ratio": 0.9711538461538461
+ },
+ {
+  "seed": 281,
+  "param": "Lbi",
+  "scale": 0.88,
+  "n": 4,
+  "ratio": 1.0097087378640777
+ },
+ {
+  "seed": 281,
+  "param": "Lbi",
+  "scale": 0.92,
+  "n": 4,
+  "ratio": 1.0097087378640777
+ },
+ {
+  "seed": 281,
+  "param": "Lbi",
+  "scale": 0.96,
+  "n": 4,
+  "ratio": 1.0097087378640777
+ },
+ {
+  "seed": 281,
+  "param": "Lbi",
+  "scale": 1.0,
+  "n": 4,
+  "ratio": 1.028301886792453
+ },
+ {
+  "seed": 281,
+  "param": "Lbi",
+  "scale": 1.04,
+  "n": 4,
+  "ratio": 1.028301886792453
+ },
+ {
+  "seed": 281,
+  "param": "Lbi",
+  "scale": 1.08,
+  "n": 3,
+  "ratio": null
+ },
+ {
+  "seed": 281,
+  "param": "Lbi",
+  "scale": 1.12,
+  "n": 3,
+  "ratio": null
+ },
+ {
+  "seed": 281,
+  "param": "Lbi",
+  "scale": 1.16,
+  "n": 3,
+  "ratio": null
+ },
+ {
+  "seed": 281,
+  "param": "Lbi",
+  "scale": 1.2,
+  "n": 3,
+  "ratio": null
+ },
+ {
+  "seed": 281,
+  "param": "Bbi",
+  "scale": 0.8,
+  "n": 4,
+  "ratio": 0.9823008849557522
+ },
+ {
+  "seed": 281,
+  "param": "Bbi",
+  "scale": 0.84,
+  "n": 3,
+  "ratio": null
+ },
+ {
+  "seed": 281,
+  "param": "Bbi",
+  "scale": 0.88,
+  "n": 3,
+  "ratio": null
+ },
+ {
+  "seed": 281,
+  "param": "Bbi",
+  "scale": 0.92,
+  "n": 3,
+  "ratio": null
+ },
+ {
+  "seed": 281,
+  "param": "Bbi",
+  "scale": 0.96,
+  "n": 4,
+  "ratio": 1.028301886792453
+ },
+ {
+  "seed": 281,
+  "param": "Bbi",
+  "scale": 1.0,
+  "n": 4,
+  "ratio": 1.028301886792453
+ },
+ {
+  "seed": 281,
+  "param": "Bbi",
+  "scale": 1.04,
+  "n": 3,
+  "ratio": null
+ },
+ {
+  "seed": 281,
+  "param": "Bbi",
+  "scale": 1.08,
+  "n": 3,
+  "ratio": null
+ },
+ {
+  "seed": 281,
+  "param": "Bbi",
+  "scale": 1.12,
+  "n": 4,
+  "ratio": null
+ },
+ {
+  "seed": 281,
+  "param": "Bbi",
+  "scale": 1.16,
+  "n": 4,
+  "ratio": null
+ },
+ {
+  "seed": 281,
+  "param": "Bbi",
+  "scale": 1.2,
+  "n": 7,
+  "ratio": null
+ },
+ {
+  "seed": 1408,
+  "param": "Lbi",
+  "scale": 0.8,
+  "n": 3,
+  "ratio": null
+ },
+ {
+  "seed": 1408,
+  "param": "Lbi",
+  "scale": 0.84,
+  "n": 5,
+  "ratio": null
+ },
+ {
+  "seed": 1408,
+  "param": "Lbi",
+  "scale": 0.88,
+  "n": 5,
+  "ratio": null
+ },
+ {
+  "seed": 1408,
+  "param": "Lbi",
+  "scale": 0.92,
+  "n": 4,
+  "ratio": 0.8888888888888888
+ },
+ {
+  "seed": 1408,
+  "param": "Lbi",
+  "scale": 0.96,
+  "n": 4,
+  "ratio": 0.8888888888888888
+ },
+ {
+  "seed": 1408,
+  "param": "Lbi",
+  "scale": 1.0,
+  "n": 4,
+  "ratio": 1.092783505154639
+ },
+ {
+  "seed": 1408,
+  "param": "Lbi",
+  "scale": 1.04,
+  "n": 4,
+  "ratio": 1.092783505154639
+ },
+ {
+  "seed": 1408,
+  "param": "Lbi",
+  "scale": 1.08,
+  "n": 5,
+  "ratio": null
+ },
+ {
+  "seed": 1408,
+  "param": "Lbi",
+  "scale": 1.12,
+  "n": 5,
+  "ratio": null
+ },
+ {
+  "seed": 1408,
+  "param": "Lbi",
+  "scale": 1.16,
+  "n": 5,
+  "ratio": null
+ },
+ {
+  "seed": 1408,
+  "param": "Lbi",
+  "scale": 1.2,
+  "n": 4,
+  "ratio": 1.0714285714285714
+ },
+ {
+  "seed": 1408,
+  "param": "Bbi",
+  "scale": 0.8,
+  "n": 6,
+  "ratio": null
+ },
+ {
+  "seed": 1408,
+  "param": "Bbi",
+  "scale": 0.84,
+  "n": 4,
+  "ratio": 1.02803738317757
+ },
+ {
+  "seed": 1408,
+  "param": "Bbi",
+  "scale": 0.88,
+  "n": 6,
+  "ratio": null
+ },
+ {
+  "seed": 1408,
+  "param": "Bbi",
+  "scale": 0.92,
+  "n": 6,
+  "ratio": null
+ },
+ {
+  "seed": 1408,
+  "param": "Bbi",
+  "scale": 0.96,
+  "n": 4,
+  "ratio": 1.092783505154639
+ },
+ {
+  "seed": 1408,
+  "param": "Bbi",
+  "scale": 1.0,
+  "n": 4,
+  "ratio": 1.092783505154639
+ },
+ {
+  "seed": 1408,
+  "param": "Bbi",
+  "scale": 1.04,
+  "n": 3,
+  "ratio": null
+ },
+ {
+  "seed": 1408,
+  "param": "Bbi",
+  "scale": 1.08,
+  "n": 3,
+  "ratio": null
+ },
+ {
+  "seed": 1408,
+  "param": "Bbi",
+  "scale": 1.12,
+  "n": 3,
+  "ratio": null
+ },
+ {
+  "seed": 1408,
+  "param": "Bbi",
+  "scale": 1.16,
+  "n": 5,
+  "ratio": null
+ },
+ {
+  "seed": 1408,
+  "param": "Bbi",
+  "scale": 1.2,
+  "n": 5,
+  "ratio": null
+ },
+ {
+  "seed": 1630,
+  "param": "Lbi",
+  "scale": 0.8,
+  "n": 3,
+  "ratio": null
+ },
+ {
+  "seed": 1630,
+  "param": "Lbi",
+  "scale": 0.84,
+  "n": 3,
+  "ratio": null
+ },
+ {
+  "seed": 1630,
+  "param": "Lbi",
+  "scale": 0.88,
+  "n": 3,
+  "ratio": null
+ },
+ {
+  "seed": 1630,
+  "param": "Lbi",
+  "scale": 0.92,
+  "n": 3,
+  "ratio": null
+ },
+ {
+  "seed": 1630,
+  "param": "Lbi",
+  "scale": 0.96,
+  "n": 3,
+  "ratio": null
+ },
+ {
+  "seed": 1630,
+  "param": "Lbi",
+  "scale": 1.0,
+  "n": 4,
+  "ratio": 1.0769230769230769
+ },
+ {
+  "seed": 1630,
+  "param": "Lbi",
+  "scale": 1.04,
+  "n": 4,
+  "ratio": 1.0543478260869565
+ },
+ {
+  "seed": 1630,
+  "param": "Lbi",
+  "scale": 1.08,
+  "n": 4,
+  "ratio": 1.0898876404494382
+ },
+ {
+  "seed": 1630,
+  "param": "Lbi",
+  "scale": 1.12,
+  "n": 4,
+  "ratio": 1.0898876404494382
+ },
+ {
+  "seed": 1630,
+  "param": "Lbi",
+  "scale": 1.16,
+  "n": 4,
+  "ratio": 1.032967032967033
+ },
+ {
+  "seed": 1630,
+  "param": "Lbi",
+  "scale": 1.2,
+  "n": 4,
+  "ratio": 0.9787234042553191
+ },
+ {
+  "seed": 1630,
+  "param": "Bbi",
+  "scale": 0.8,
+  "n": 5,
+  "ratio": null
+ },
+ {
+  "seed": 1630,
+  "param": "Bbi",
+  "scale": 0.84,
+  "n": 4,
+  "ratio": 0.989010989010989
+ },
+ {
+  "seed": 1630,
+  "param": "Bbi",
+  "scale": 0.88,
+  "n": 4,
+  "ratio": 0.9791666666666666
+ },
+ {
+  "seed": 1630,
+  "param": "Bbi",
+  "scale": 0.92,
+  "n": 4,
+  "ratio": 1.0909090909090908
+ },
+ {
+  "seed": 1630,
+  "param": "Bbi",
+  "scale": 0.96,
+  "n": 3,
+  "ratio": null
+ },
+ {
+  "seed": 1630,
+  "param": "Bbi",
+  "scale": 1.0,
+  "n": 4,
+  "ratio": 1.0769230769230769
+ },
+ {
+  "seed": 1630,
+  "param": "Bbi",
+  "scale": 1.04,
+  "n": 3,
+  "ratio": null
+ },
+ {
+  "seed": 1630,
+  "param": "Bbi",
+  "scale": 1.08,
+  "n": 3,
+  "ratio": null
+ },
+ {
+  "seed": 1630,
+  "param": "Bbi",
+  "scale": 1.12,
+  "n": 3,
+  "ratio": null
+ },
+ {
+  "seed": 1630,
+  "param": "Bbi",
+  "scale": 1.16,
+  "n": 3,
+  "ratio": null
+ },
+ {
+  "seed": 1630,
+  "param": "Bbi",
+  "scale": 1.2,
+  "n": 4,
+  "ratio": null
+ },
+ {
+  "seed": 1741,
+  "param": "Lbi",
+  "scale": 0.8,
+  "n": 2,
+  "ratio": null
+ },
+ {
+  "seed": 1741,
+  "param": "Lbi",
+  "scale": 0.84,
+  "n": 2,
+  "ratio": null
+ },
+ {
+  "seed": 1741,
+  "param": "Lbi",
+  "scale": 0.88,
+  "n": 3,
+  "ratio": null
+ },
+ {
+  "seed": 1741,
+  "param": "Lbi",
+  "scale": 0.92,
+  "n": 3,
+  "ratio": null
+ },
+ {
+  "seed": 1741,
+  "param": "Lbi",
+  "scale": 0.96,
+  "n": 3,
+  "ratio": null
+ },
+ {
+  "seed": 1741,
+  "param": "Lbi",
+  "scale": 1.0,
+  "n": 4,
+  "ratio": 1.032258064516129
+ },
+ {
+  "seed": 1741,
+  "param": "Lbi",
+  "scale": 1.04,
+  "n": 4,
+  "ratio": 1.032258064516129
+ },
+ {
+  "seed": 1741,
+  "param": "Lbi",
+  "scale": 1.08,
+  "n": 4,
+  "ratio": 1.0
+ },
+ {
+  "seed": 1741,
+  "param": "Lbi",
+  "scale": 1.12,
+  "n": 4,
+  "ratio": 1.0
+ },
+ {
+  "seed": 1741,
+  "param": "Lbi",
+  "scale": 1.16,
+  "n": 4,
+  "ratio": 1.0
+ },
+ {
+  "seed": 1741,
+  "param": "Lbi",
+  "scale": 1.2,
+  "n": 4,
+  "ratio": 1.0
+ },
+ {
+  "seed": 1741,
+  "param": "Bbi",
+  "scale": 0.8,
+  "n": 4,
+  "ratio": 0.9104477611940298
+ },
+ {
+  "seed": 1741,
+  "param": "Bbi",
+  "scale": 0.84,
+  "n": 4,
+  "ratio": 0.9104477611940298
+ },
+ {
+  "seed": 1741,
+  "param": "Bbi",
+  "scale": 0.88,
+  "n": 4,
+  "ratio": 1.0491803278688525
+ },
+ {
+  "seed": 1741,
+  "param": "Bbi",
+  "scale": 0.92,
+  "n": 4,
+  "ratio": 1.0491803278688525
+ },
+ {
+  "seed": 1741,
+  "param": "Bbi",
+  "scale": 0.96,
+  "n": 4,
+  "ratio": 1.0491803278688525
+ },
+ {
+  "seed": 1741,
+  "param": "Bbi",
+  "scale": 1.0,
+  "n": 4,
+  "ratio": 1.032258064516129
+ },
+ {
+  "seed": 1741,
+  "param": "Bbi",
+  "scale": 1.04,
+  "n": 4,
+  "ratio": 1.032258064516129
+ },
+ {
+  "seed": 1741,
+  "param": "Bbi",
+  "scale": 1.08,
+  "n": 4,
+  "ratio": 1.032258064516129
+ },
+ {
+  "seed": 1741,
+  "param": "Bbi",
+  "scale": 1.12,
+  "n": 3,
+  "ratio": null
+ },
+ {
+  "seed": 1741,
+  "param": "Bbi",
+  "scale": 1.16,
+  "n": 3,
+  "ratio": null
+ },
+ {
+  "seed": 1741,
+  "param": "Bbi",
+  "scale": 1.2,
+  "n": 4,
+  "ratio": null
+ }
+]
