@@ -39,3 +39,7 @@
 git clone https://github.com/jernvall-lab/ToothMaker && cd ToothMaker/models/tribosphenic && make cpp
 HUMPPA=$PWD/bin/humppa_cpp_64bit python3 /path/to/validation/sweep.py   # 2코어 약 3분
 ```
+
+## 출처
+
+`mouse_2014.txt`는 [jernvall-lab/ToothMaker](https://github.com/jernvall-lab/ToothMaker)의 `examples/mouse_2014.txt`를 그대로 가져왔습니다. ToothMaker는 MIT 라이선스이며 원문은 `LICENSE-ToothMaker`에 있습니다.
