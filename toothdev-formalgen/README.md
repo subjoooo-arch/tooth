@@ -39,12 +39,12 @@ ToothMaker에서 법랑결절은 활성인자가 문턱을 넘는 곳에 생기�
 
 - 한 열의 교두 수 = [r ≤ 길이] + [2r ≤ 길이] (열당 최대 2개)
 - 협측 열(paracone, metacone) 길이 L, 설측 열(protocone, hypocone) 길이 L − 10
-- 파라미터 효과 (문헌 가정): Act ↑ → r ↓, Inh ↑ → r ↑, Di ↑ → r ↑, Egr ↑ → L ↑
+- 파라미터 효과 (가정): Act ↑ → r ↓, Inh ↑ → r ↑, Di ↑ → r ↓, Egr ↑ → L ↑. Di는 처음에 반대로 두었다가 ToothMaker 시뮬레이션 검증에서 반박되어 수정했습니다 ([`validation/`](validation/VALIDATION.md)).
 - 기준값 L = 60, r = 25에서 4교두 (상악 제1대구치)
 
 | 정리 | 내용 |
 |---|---|
-| `act_more_cusps`, `inh_fewer_cusps`, `di_fewer_cusps`, `egr_more_cusps`, `wnt_more_cusps` | 파라미터·유전자 → 교두 수의 방향 (합성으로 인증) |
+| `act_more_cusps`, `inh_fewer_cusps`, `di_more_cusps`, `egr_more_cusps`, `wnt_more_cusps` | 파라미터·유전자 → 교두 수의 방향 (합성으로 인증) |
 | `lingual_reduces_first` | 협측 열이 줄었다면 설측 열은 이미 줄어 있음 |
 | `hypocone_loss_by_size` | 50 ≤ L < 60이면 정확히 3교두 (hypocone 소실) |
 | `hypocone_loss_by_inhibition` | 25 < r ≤ 30이면 정확히 3교두 |
@@ -77,6 +77,14 @@ ToothMaker에서 법랑결절은 활성인자가 문턱을 넘는 곳에 생기�
 - 같은 균형 d가 크기와 교두 수를 함께 정하므로, 결손(hypodontia)과 왜소치·교두 감소(microdontia, 차상교두 감소)가 함께 나타나는 경향이 설명됩니다.
 - 유전자 체인은 결손 유전자(WNT10A, PAX9, EDA)가 어떤 경로로 M3 결손 위험을 높이는지 형식적으로 연결합니다.
 
+## 시뮬레이션 검증 (`validation/`)
+
+공개된 ToothMaker C++ 모델로 마우스 기준값 주변 파라미터 스윕(약 170회)을 돌려 axiom을 확인했습니다. 자세한 내용은 [`validation/VALIDATION.md`](validation/VALIDATION.md)에 있습니다.
+
+- Inh(τ = −0.82), Bbi(+1.00)는 강하게 지지, Act·Egr·Lbi는 약하게 지지 (관계가 들쭉날쭉함)
+- Di는 반박되어(τ = +0.72) Lean 가정을 수정
+- 결절이 하나 줄어든 47개 실행 중 46개에서 가장 늦게 개시한 결절이 사라짐 → "늦게 생긴 교두가 먼저 사라진다"를 강하게 지지
+
 ## 실행
 
 ```bash
@@ -86,6 +94,6 @@ ToothMaker에서 법랑결절은 활성인자가 문턱을 넘는 곳에 생기�
 ## 한계와 다음 단계
 
 - 크기–교두 관계와 ToothMaker 추상 모델은 매우 단순한 근사입니다. ToothMaker의 실제 파라미터–교두 관계는 구간마다 울퉁불퉁하므로, 여기서 가정한 단조성은 생존 가능한 파라미터 범위 안의 국소적 주장입니다.
-- 다음 단계: 공개된 ToothMaker(jernvall-lab/ToothMaker)로 파라미터 스윕을 돌려 가정한 방향(Act, Inh, Di, Egr, Lbi)과 hypocone 소실 순서를 실제 시뮬레이션으로 확인하는 것. FormalGen에서 Lean 검사 뒤 유한요소 시험을 하는 단계에 해당합니다.
+- 시뮬레이션 검증은 마우스 하악 대구치 기준값 하나에서만 했습니다. 다음 단계는 사람 상악 대구치에 가까운 ToothMaker 기준값을 만들고, 같은 검증과 교두 크기 순서(`human_order_iff`의 설측/협측 성장비 범위)를 확인하는 것입니다.
 - 균형 d 하나가 세 대구치를 모두 정하는 모델입니다. 실제로는 치배마다 국소 요인이 더해집니다.
 - 전치부와 소구치(치아 유형별 캐스케이드), 상악 대구치 교두 변이 데이터와의 비교는 아직 들어 있지 않습니다.

@@ -10,7 +10,8 @@
     * 협측 열(paracone, metacone) 길이 L, 설측 열(protocone, hypocone) 길이 Lₗ = L − 10
       (설측 원심의 hypocone이 가장 늦게, 가장 좁은 공간에서 형성됨)
     * 한 열의 교두 수 row(len, r) = [r ≤ len] + [2r ≤ len]  (열당 최대 2개)
-    * 억제 범위 r: Act ↑ → r ↓, Inh ↑ → r ↑, Di ↑ → r ↑   [assumed]
+    * 억제 범위 r: Act ↑ → r ↓, Inh ↑ → r ↑   [assumed]
+      Di ↑ → r ↓  [assumed; 처음엔 r ↑로 두었으나 ToothMaker 스윕(Kendall τ = +0.72)에서 반대로 나와 수정]
     * 치배 길이 L: Egr ↑ → L ↑ [assumed],  억제 캐스케이드 균형 d → L = 60 + d [proved]
   기준값: L = 60, r = 25 → 협측 2 + 설측 2 = 4교두 (상악 제1대구치)
 -/
@@ -61,10 +62,10 @@ def rangeOfInh : Mech InhP Range :=
     cond := fun _ => True, f := rOfInh, sign := .pos, behaves := rOfInh_ax }
 
 opaque rOfDi : DiP → Range
-axiom rOfDi_ax : Behaves .pos (fun _ => True) rOfDi
+axiom rOfDi_ax : Behaves .neg (fun _ => True) rOfDi
 def rangeOfDi : Mech DiP Range :=
-  { name := "Di→Range", source := "faster inhibitor diffusion widens inhibition field (assumed)",
-    cond := fun _ => True, f := rOfDi, sign := .pos, behaves := rOfDi_ax }
+  { name := "Di→Range", source := "ToothMaker sweep: Di ↑ → more knots (τ = +0.72, validation/; assumed)",
+    cond := fun _ => True, f := rOfDi, sign := .neg, behaves := rOfDi_ax }
 
 opaque lOfEgr : EgrP → GermLen
 axiom lOfEgr_ax : Behaves .pos (fun _ => True) lOfEgr
@@ -116,7 +117,7 @@ def wntChain := activatorOfWnt10a ≫ balanceOfActivator ≫ lenOfBalance ≫ cu
 
 theorem act_more_cusps  : actChain.sign = .pos := rfl
 theorem inh_fewer_cusps : inhChain.sign = .neg := rfl
-theorem di_fewer_cusps  : diChain.sign  = .neg := rfl
+theorem di_more_cusps   : diChain.sign  = .pos := rfl
 theorem egr_more_cusps  : egrChain.sign = .pos := rfl
 theorem wnt_more_cusps  : wntChain.sign = .pos := rfl
 
